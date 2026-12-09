@@ -1,0 +1,16 @@
+/* The design's styles, one file per part of the page (in this order).
+   They sit in @layer design, so each section's own CSS file (next to its .jsx) wins over them. */
+@import './00-base.css';
+@import './01-splash.css';
+@import './02-menu.css';
+@import './03-header.css';
+@import './04-about.css';
+@import './05-works.css';
+@import './06-field-notes.css';
+@import './07-inside-my-head.css';
+@import './08-say-hi.css';
+@import './09-lightbox.css';
+@import './10-guide.css';
+@import './11-project.css';
+@import './12-field-note-page.css';
+@import './13-gallery.css';

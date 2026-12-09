@@ -1,0 +1,38 @@
+/* Works: styles that were written inline in the design. Edit freely. */
+.works-section-1 {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid rgba(33, 31, 28, 0.14);
+}
+
+.works-div-1 {
+  padding: 56px 32px 28px;
+  border-bottom: 1px solid rgba(33, 31, 28, 0.14);
+}
+
+.works-span-1 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #510818;
+  font-weight: 700;
+}
+
+.works-h2-1 {
+  margin: 0;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  color: #510818;
+}
+
+.works-span-2 {
+  color: #c08a2e;
+}
+
+.works-div-2 {
+  flex: 1;
+  min-height: 0;
+}

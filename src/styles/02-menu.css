@@ -1,0 +1,85 @@
+/* side menu */
+@layer design {
+  .hn-circle path {
+    stroke-dasharray: 1 1.2;
+    stroke-dashoffset: 1.1;
+    opacity: 0;
+    transition:
+      stroke-dashoffset 0.2s ease-out,
+      opacity 0s linear 0.2s;
+  }
+  .hn-menu-link:hover .hn-circle path,
+  .hn-menu-link:focus-visible .hn-circle path,
+  .hn-menu-link:active .hn-circle path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition:
+      stroke-dashoffset 0.2s ease-out,
+      opacity 0s;
+  }
+  .hn-menu-link:focus-visible {
+    outline: none;
+  }
+  @media (max-width: 680px) {
+    #side-menu {
+      width: 100% !important;
+    }
+  }
+  .hn-close {
+    position: absolute !important;
+    top: var(--mb-top, 16px);
+    right: var(--mb-right, 32px);
+    width: var(--mb-w, auto);
+    height: var(--mb-h, 44px);
+    min-height: 0 !important;
+    padding: 0 !important;
+    z-index: 2;
+  }
+  aside[data-open='true'] .hn-close .l1 {
+    transform: rotate(45deg);
+    transition-delay: 0.25s;
+  }
+  aside[data-open='true'] .hn-close .l2 {
+    transform: rotate(-45deg);
+    transform-origin: center;
+    transition-delay: 0.25s;
+  }
+  .hn-menu-help {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.5s ease 0.55s,
+      transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) 0.55s;
+  }
+  aside[data-open='true'] .hn-menu-help {
+    opacity: 1;
+    transform: none;
+  }
+  .hn-menu-help {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hn-menu-help img {
+    width: clamp(130px, 28cqi, 190px);
+    height: auto;
+    transform: scaleX(-1) rotate(-6deg);
+    animation: gBob 2.4s ease-in-out infinite;
+  }
+  .hn-menu-help p {
+    margin: 0;
+    font-family: 'Kalam', cursive;
+    font-weight: 700;
+    font-size: clamp(20px, 4.4cqi, 28px);
+    line-height: 1.15;
+    color: #f6f5ef;
+  }
+  .hn-menu-help p span {
+    display: block;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: clamp(13px, 2.6cqi, 15px);
+    opacity: 0.75;
+    margin-top: 4px;
+  }
+}

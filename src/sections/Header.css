@@ -1,0 +1,26 @@
+/* Header: styles that were written inline in the design. Edit freely. */
+.header-header-1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 32px;
+  background: #510818;
+  color: #f6f5ef;
+  box-sizing: border-box;
+}
+
+.header-a-1 {
+  display: block;
+  height: 40px;
+  width: 36px;
+  color: #f6f5ef;
+}
+
+.header-span-1 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}

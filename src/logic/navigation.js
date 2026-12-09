@@ -1,0 +1,133 @@
+/* Navigation: page switching, scroll snapping, project step counter.
+   Runs once when the page mounts; `this` is the Site component. */
+export default function setupNavigation() {
+  this.getScroller = () => {
+    const start = document.querySelector('#top, #gallery, #project, #fnote')
+    let n = start && start.parentElement,
+      sc = null
+    while (n && n !== document.body) {
+      const cs = getComputedStyle(n)
+      if (/(auto|scroll)/.test(cs.overflowY) && n.scrollHeight > n.clientHeight + 2) {
+        sc = n
+        break
+      }
+      n = n.parentElement
+    }
+    return [sc || document.scrollingElement || document.documentElement, document.documentElement]
+  }
+  this.setupSnap = () => {
+    if (this.pendingNav) return
+    const small = window.innerWidth <= 680
+    this.getScroller().forEach((el) => {
+      // phones and tablets: the browser snaps one section per swipe. Laptops/desktops: no CSS snapping, because
+      // logic/wheel-step.js already moves one section per wheel notch or trackpad swipe, and the two together
+      // fight each other on Mac trackpads (the page jumps or keeps scrolling on its own)
+      // touch screens (phones, iPads) keep it; mouse/trackpad screens hand over to wheel-step
+      const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      el.style.scrollSnapType = small || !fine ? (window.innerHeight < 600 ? 'y proximity' : 'y mandatory') : 'none'
+      el.style.scrollPaddingTop = (small ? 68 : 72) + 'px'
+    })
+  }
+  window.addEventListener('resize', () => { clearTimeout(this.snapRz); this.snapRz = setTimeout(this.setupSnap, 200) })
+  this.scrollToEl = (t, smooth) => {
+    if (!t) return
+    const sc = this.getScroller()[0]
+    const docSc = sc === document.scrollingElement || sc === document.documentElement || sc === document.body
+    const pad = window.innerWidth <= 680 ? 68 : 72
+    const base = docSc ? 0 : sc.getBoundingClientRect().top
+    const y = Math.max(0, Math.round(t.getBoundingClientRect().top - base + sc.scrollTop - pad))
+    sc.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'instant' })
+  }
+  this.navTo = (patch, id) => {
+    this.navSeq = (this.navSeq || 0) + 1
+    const seq = this.navSeq
+    clearTimeout(this.navT1)
+    clearTimeout(this.navT2)
+    cancelAnimationFrame(this.navR)
+    const small = window.innerWidth <= 680
+    this.getScroller().forEach((el) => {
+      el.style.scrollSnapType = 'none'
+      el.style.scrollPaddingTop = (small ? 68 : 72) + 'px'
+    })
+    const wrapOf = () =>
+      (document.querySelector('#top, #gallery, #project, #fnote') || {}).parentElement || null
+    const wrap = wrapOf()
+    if (wrap) {
+      wrap.style.transition = 'none'
+      wrap.style.opacity = '0'
+    }
+    this.pendingNav = true
+    const want = {
+      top: 'home',
+      works: 'home',
+      notes: 'home',
+      head: 'home',
+      contact: 'home',
+      gallery: 'gal',
+      project: 'project',
+      fnote: 'note',
+    }[id]
+    const ready = () => {
+      const v = this.state.view
+      const ok = want === 'gal' ? v !== 'home' && v !== 'project' && v !== 'note' : !want || v === want
+      return ok && !!document.getElementById(id)
+    }
+    const jump = () => {
+      if (seq !== this.navSeq) return
+      this.scrollToEl(document.getElementById(id), false)
+    }
+    const reveal = () => {
+      if (seq !== this.navSeq) return
+      ;[wrapOf(), wrap].forEach((x) => {
+        if (x) {
+          x.style.transition = 'opacity .18s ease-out'
+          x.style.opacity = '1'
+        }
+      })
+    }
+    let tries = 0
+    const tick = () => {
+      if (seq !== this.navSeq) return
+      if (ready() || tries++ > 90) {
+        jump()
+        this.navR = requestAnimationFrame(() => {
+          jump()
+          reveal()
+        })
+        this.navT1 = setTimeout(jump, 180)
+        this.navT2 = setTimeout(() => {
+          if (seq !== this.navSeq) return
+          jump()
+          this.pendingNav = false
+          this.setupSnap()
+          jump()
+          reveal()
+        }, 500)
+        return
+      }
+      this.navR = requestAnimationFrame(tick)
+    }
+    this.setState(Object.assign({}, patch, { navN: seq }))
+    this.navR = requestAnimationFrame(tick)
+  }
+  this.snapT = setTimeout(this.setupSnap, 300)
+  this.updStep = () => {
+    const pr = document.querySelector('#project, #gallery, #fnote') || document.getElementById('top')
+    const show = !!pr && pr.getBoundingClientRect().top < -window.innerHeight * 0.6
+    if (show !== !!this.state.showTop) this.setState({ showTop: show })
+    return
+    const els = [...document.querySelectorAll('#project [data-step]')]
+    if (!els.length) {
+      out.textContent = ''
+      return
+    }
+    const mid = window.innerHeight * 0.45
+    let cur = 0
+    els.forEach((e) => {
+      if (e.getBoundingClientRect().top <= mid) cur = Number(e.getAttribute('data-step'))
+    })
+    const isCase = document.querySelector('#project [data-kind="case"]')
+    out.textContent = cur ? (isCase ? 'step ' : 'part ') + cur + ' / ' + els.length : ''
+  }
+  document.addEventListener('scroll', this.updStep, { passive: true, capture: true })
+}

@@ -1,0 +1,79 @@
+/* Lightbox: styles that were written inline in the design. Edit freely. */
+.lightbox-div-1 {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  background-color: #f6f5ef;
+  background-image: radial-gradient(rgba(33, 31, 28, 0.18) 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+.lightbox-div-2 {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 32px;
+}
+
+.lightbox-div-3 {
+  height: min(calc(100svh - 300px), calc((100vw - 64px) / var(--rn)));
+  width: auto;
+  max-width: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.lightbox-div-4 {
+  text-align: center;
+  padding: 0 32px 16px;
+}
+
+.lightbox-div-5 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #510818;
+}
+
+.lightbox-div-6 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #4a463f;
+  margin-top: 4px;
+}
+
+.lightbox-div-7 {
+  display: flex;
+  border-top: 1px solid rgba(33, 31, 28, 0.14);
+}
+
+.lightbox-button-1 {
+  flex: 1;
+  min-height: 64px;
+  background: transparent;
+  border: 0;
+  color: #211f1c;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 26px;
+  cursor: pointer;
+  border-right: 1px solid rgba(33, 31, 28, 0.14);
+}
+
+.lightbox-button-2 {
+  flex: 1;
+  min-height: 64px;
+  background: transparent;
+  border: 0;
+  color: #211f1c;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 26px;
+  cursor: pointer;
+}

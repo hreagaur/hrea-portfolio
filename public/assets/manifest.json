@@ -1,0 +1,534 @@
+{
+  "exported": "2026-12-08",
+  "source": "Hrea Portfolio design (Claude)",
+  "files": [
+    {
+      "file": "public/assets/00-intro-splash/comic/comic-01-lili-with-friends-1000w.webp",
+      "usedFor": "Comic panel 1: Lili with her friends in Gloriosa",
+      "width": 1000,
+      "height": 424,
+      "bytes": 142672,
+      "designAssetId": "31f6131474d91519d532cc101fc6d445"
+    },
+    {
+      "file": "public/assets/00-intro-splash/comic/comic-01-lili-with-friends-1800w.webp",
+      "usedFor": "Comic panel 1, large",
+      "width": 1800,
+      "height": 764,
+      "bytes": 320714,
+      "designAssetId": "6e6ddd6eaacdbd36d9f75cd4047d7de0"
+    },
+    {
+      "file": "public/assets/00-intro-splash/comic/comic-02-newsstand-1000w.webp",
+      "usedFor": "Comic panel 2: newsstand, Earth discovered",
+      "width": 1000,
+      "height": 424,
+      "bytes": 118318,
+      "designAssetId": "8df8743f92e058db9c9fabb853756f17"
+    },
+    {
+      "file": "public/assets/00-intro-splash/comic/comic-02-newsstand-1800w.webp",
+      "usedFor": "Comic panel 2, large",
+      "width": 1800,
+      "height": 764,
+      "bytes": 255074,
+      "designAssetId": "b06d0be65de4d145a2a92b7910a88c4d"
+    },
+    {
+      "file": "public/assets/00-intro-splash/comic/comic-03-earth-discovered-1000w.webp",
+      "usedFor": "Comic panel 3: Lili holding the newspaper",
+      "width": 1000,
+      "height": 424,
+      "bytes": 129106,
+      "designAssetId": "5639f7be20a617e07ab8e7a2d9007231"
+    },
+    {
+      "file": "public/assets/00-intro-splash/comic/comic-03-earth-discovered-1800w.webp",
+      "usedFor": "Comic panel 3, large",
+      "width": 1800,
+      "height": 764,
+      "bytes": 304688,
+      "designAssetId": "ef1f37d2838ec4fed6997660c178f322"
+    },
+    {
+      "file": "public/assets/00-intro-splash/comic/comic-04-packing-bag-1000w.webp",
+      "usedFor": "Comic panel 4: packing the essentials",
+      "width": 1000,
+      "height": 424,
+      "bytes": 119466,
+      "designAssetId": "2001787f771bc4e3c6d8ca5cebaf4792"
+    },
+    {
+      "file": "public/assets/00-intro-splash/comic/comic-04-packing-bag-1800w.webp",
+      "usedFor": "Comic panel 4, large",
+      "width": 1800,
+      "height": 764,
+      "bytes": 291394,
+      "designAssetId": "dc3262bb1259acb12ff0c52ca2b1f241"
+    },
+    {
+      "file": "public/assets/00-intro-splash/comic/comic-05-leaving-home-1000w.webp",
+      "usedFor": "Comic panel 5: leaving home",
+      "width": 1000,
+      "height": 424,
+      "bytes": 121348,
+      "designAssetId": "10231e43b1d0b8aa775fcd44badd235e"
+    },
+    {
+      "file": "public/assets/00-intro-splash/comic/comic-05-leaving-home-1800w.webp",
+      "usedFor": "Comic panel 5, large",
+      "width": 1800,
+      "height": 764,
+      "bytes": 326850,
+      "designAssetId": "844a6255f923e327e1d473468b9406db"
+    },
+    {
+      "file": "public/assets/00-intro-splash/comic/comic-06-ufo-takeoff-1000w.webp",
+      "usedFor": "Comic panel 6: UFO take-off",
+      "width": 1000,
+      "height": 424,
+      "bytes": 88666,
+      "designAssetId": "4d2739efcd127b40fe5ec86a72902e18"
+    },
+    {
+      "file": "public/assets/00-intro-splash/comic/comic-06-ufo-takeoff-1800w.webp",
+      "usedFor": "Comic panel 6, large",
+      "width": 1800,
+      "height": 764,
+      "bytes": 189892,
+      "designAssetId": "7afdc5f8b0c4a6c8b9d27aa21593154d"
+    },
+    {
+      "file": "public/assets/00-intro-splash/earth-420w.webp",
+      "usedFor": "Earth, small",
+      "width": 420,
+      "height": 419,
+      "bytes": 52672,
+      "designAssetId": "a22fde832e33e4df814aba59b110c960"
+    },
+    {
+      "file": "public/assets/00-intro-splash/earth-840w.webp",
+      "usedFor": "Earth",
+      "width": 840,
+      "height": 838,
+      "bytes": 185818,
+      "designAssetId": "071500974f993a96579a70299fd7cdd5"
+    },
+    {
+      "file": "public/assets/00-intro-splash/earth-moon-orbit-1500w.webp",
+      "usedFor": "Moon orbit ring, large",
+      "width": 1500,
+      "height": 1503,
+      "bytes": 23078,
+      "designAssetId": "0a78a35eadf5bfebacd8b838e984ea13"
+    },
+    {
+      "file": "public/assets/00-intro-splash/earth-moon-orbit-760w.webp",
+      "usedFor": "Moon on dashed orbit ring (spins around Earth)",
+      "width": 760,
+      "height": 762,
+      "bytes": 10294,
+      "designAssetId": "d9b29394020a3f4877dfc3c4f92451d2"
+    },
+    {
+      "file": "public/assets/00-intro-splash/planet-gloriosa-1000w.webp",
+      "usedFor": "Planet Gloriosa C-137",
+      "width": 1000,
+      "height": 858,
+      "bytes": 165154,
+      "designAssetId": "003fbf20120804c431bd36480cc5cd8c"
+    },
+    {
+      "file": "public/assets/00-intro-splash/planet-gloriosa-520w.webp",
+      "usedFor": "Planet Gloriosa, small",
+      "width": 520,
+      "height": 446,
+      "bytes": 75286,
+      "designAssetId": "6c637bce70ce97b3bd9bc08e6f37d79f"
+    },
+    {
+      "file": "public/assets/00-intro-splash/ufo-flame-760w.webp",
+      "usedFor": "UFO exhaust flame",
+      "width": 760,
+      "height": 455,
+      "bytes": 112162,
+      "designAssetId": "1acdf018099a394268fd2a226ac00376"
+    },
+    {
+      "file": "public/assets/00-intro-splash/ufo-lili-700w.webp",
+      "usedFor": "Lili in her UFO",
+      "width": 700,
+      "height": 532,
+      "bytes": 62354,
+      "designAssetId": "b64bdbefbd639a7e7f5708043dd25c7f"
+    },
+    {
+      "file": "public/assets/01-about/about-chibi-beanbag-1058w.webp",
+      "usedFor": "About scene: chibi on beanbag, laptop, cat, plant",
+      "width": 1058,
+      "height": 1224,
+      "bytes": 178066,
+      "designAssetId": "9136d40f92eaa4fc0ce0d8ba4cfe184a"
+    },
+    {
+      "file": "public/assets/01-about/about-chibi-head-794w.webp",
+      "usedFor": "About scene: chibi head layer",
+      "width": 794,
+      "height": 702,
+      "bytes": 93536,
+      "designAssetId": "609d6a1f601f020e8dfe6637b6136097"
+    },
+    {
+      "file": "public/assets/01-about/about-note-lili-who-280w.webp",
+      "usedFor": "Pinned note: Lili who? (opens comic)",
+      "width": 280,
+      "height": 360,
+      "bytes": 22592,
+      "designAssetId": "b9b167f7201e20600082284378ebb487"
+    },
+    {
+      "file": "public/assets/01-about/about-note-me-322w.webp",
+      "usedFor": "Pinned note: me! (opens chibi case study)",
+      "width": 322,
+      "height": 360,
+      "bytes": 28710,
+      "designAssetId": "00ee048b2223f60cec0d8a06fcc9afa4"
+    },
+    {
+      "file": "public/assets/01-about/about-scene-sprites.webp",
+      "usedFor": "About scene sprite sheet: resume note, vine, pin, stars, laptop glows (CSS background positions)",
+      "width": 1100,
+      "height": 637,
+      "bytes": 104200,
+      "designAssetId": "db7fbc8dbdc781d6a3fc00bbd37a57df"
+    },
+    {
+      "file": "public/assets/02-works/works-tile-art-illustration-755w.webp",
+      "usedFor": "Works tile: art & illustration",
+      "width": 755,
+      "height": 534,
+      "bytes": 32066,
+      "designAssetId": "c4fbeb6a88c8ad89e0a8643204872b7c"
+    },
+    {
+      "file": "public/assets/02-works/works-tile-branding-771w.webp",
+      "usedFor": "Works tile: branding",
+      "width": 771,
+      "height": 449,
+      "bytes": 25534,
+      "designAssetId": "d46b557d74dbdbc381c6980ecbbcb09d"
+    },
+    {
+      "file": "public/assets/02-works/works-tile-case-studies-794w.webp",
+      "usedFor": "Works tile: case studies",
+      "width": 794,
+      "height": 408,
+      "bytes": 26056,
+      "designAssetId": "f4274a4d85efdd3cc90a4d36a3e6f2f7"
+    },
+    {
+      "file": "public/assets/02-works/works-tile-web-ui-756w.webp",
+      "usedFor": "Works tile: web & ui",
+      "width": 756,
+      "height": 432,
+      "bytes": 27456,
+      "designAssetId": "caaac26a1d04e2e3abafdeee9e006272"
+    },
+    {
+      "file": "public/assets/04-inside-my-head/head-face-photo-720w.webp",
+      "usedFor": "Inside my head: face photo",
+      "width": 720,
+      "height": 828,
+      "bytes": 152312,
+      "designAssetId": "269356142f9d2602abd43eee3072d038"
+    },
+    {
+      "file": "public/assets/04-inside-my-head/head-lili-on-brain.webp",
+      "usedFor": "Inside my head: small Lili waving on the brain",
+      "width": 146,
+      "height": 187,
+      "bytes": 13242,
+      "designAssetId": "699589bf6fa721204654213218d65d7e"
+    },
+    {
+      "file": "public/assets/04-inside-my-head/head-skull-720w.webp",
+      "usedFor": "Inside my head: skull under the lens",
+      "width": 720,
+      "height": 828,
+      "bytes": 126208,
+      "designAssetId": "d52dc57e8b44238c8894663f68cf16f1"
+    },
+    {
+      "file": "public/assets/05-say-hi/stamp-round-300w.webp",
+      "usedFor": "Stamp, round",
+      "width": 300,
+      "height": 286,
+      "bytes": 28288,
+      "designAssetId": "7fbf75fb60f2eab44bd66530733f7532"
+    },
+    {
+      "file": "public/assets/05-say-hi/stamp-round-600w.webp",
+      "usedFor": "Stamp, round",
+      "width": 600,
+      "height": 572,
+      "bytes": 75212,
+      "designAssetId": "6df317128bf51310d338e976140109d4"
+    },
+    {
+      "file": "public/assets/05-say-hi/stamp-round-740w.webp",
+      "usedFor": "Stamp, round",
+      "width": 740,
+      "height": 705,
+      "bytes": 101026,
+      "designAssetId": "44525e20866bb762a0fda9d85d048326"
+    },
+    {
+      "file": "public/assets/05-say-hi/stamp-wide-480w.webp",
+      "usedFor": "Stamp, wide (phone)",
+      "width": 480,
+      "height": 158,
+      "bytes": 21232,
+      "designAssetId": "813f1b1d2c33d4bc5e55ae098cad76ed"
+    },
+    {
+      "file": "public/assets/05-say-hi/stamp-wide-960w.webp",
+      "usedFor": "Stamp, wide (phone, 2x)",
+      "width": 960,
+      "height": 317,
+      "bytes": 48752,
+      "designAssetId": "79deead2502e7c829d9c514ed3a50207"
+    },
+    {
+      "file": "public/assets/case-studies/chibi-me/animation/chibi-me-anim-00-background.webp",
+      "usedFor": "Chibi animation: background layer (always visible)",
+      "width": 1800,
+      "height": 733,
+      "bytes": 244332,
+      "designAssetId": "e858fb48aa5fc8334c94e25164e03e54"
+    },
+    {
+      "file": "public/assets/case-studies/chibi-me/animation/chibi-me-anim-01.webp",
+      "usedFor": "Chibi animation frame 1 of 11",
+      "width": 1377,
+      "height": 705,
+      "bytes": 80310,
+      "designAssetId": "ca3554684254cf23232ec7fa5dab03ce"
+    },
+    {
+      "file": "public/assets/case-studies/chibi-me/animation/chibi-me-anim-02.webp",
+      "usedFor": "Chibi animation frame 2 of 11",
+      "width": 1377,
+      "height": 705,
+      "bytes": 89082,
+      "designAssetId": "e93c1f577dcd484bf0420007efb57502"
+    },
+    {
+      "file": "public/assets/case-studies/chibi-me/animation/chibi-me-anim-03.webp",
+      "usedFor": "Chibi animation frame 3 of 11",
+      "width": 1377,
+      "height": 705,
+      "bytes": 103664,
+      "designAssetId": "6f14ee71a75195497772094749077191"
+    },
+    {
+      "file": "public/assets/case-studies/chibi-me/animation/chibi-me-anim-04.webp",
+      "usedFor": "Chibi animation frame 4 of 11",
+      "width": 1377,
+      "height": 705,
+      "bytes": 107946,
+      "designAssetId": "976f3252df847fa31184e6e4dc6907ff"
+    },
+    {
+      "file": "public/assets/case-studies/chibi-me/animation/chibi-me-anim-05.webp",
+      "usedFor": "Chibi animation frame 5 of 11",
+      "width": 1377,
+      "height": 705,
+      "bytes": 101736,
+      "designAssetId": "8eb1f37f469a4b35cbbaf8801c4b220b"
+    },
+    {
+      "file": "public/assets/case-studies/chibi-me/animation/chibi-me-anim-06.webp",
+      "usedFor": "Chibi animation frame 6 of 11",
+      "width": 1377,
+      "height": 705,
+      "bytes": 95678,
+      "designAssetId": "1b5cd8dbfabf3166c52232eb623c1a8d"
+    },
+    {
+      "file": "public/assets/case-studies/chibi-me/animation/chibi-me-anim-07.webp",
+      "usedFor": "Chibi animation frame 7 of 11",
+      "width": 1377,
+      "height": 705,
+      "bytes": 82642,
+      "designAssetId": "b6ff9f523fab8d5d1b49f253556a64d7"
+    },
+    {
+      "file": "public/assets/case-studies/chibi-me/animation/chibi-me-anim-08.webp",
+      "usedFor": "Chibi animation frame 8 of 11",
+      "width": 1377,
+      "height": 705,
+      "bytes": 77678,
+      "designAssetId": "a5bd20e579be6d288672606202945bc4"
+    },
+    {
+      "file": "public/assets/case-studies/chibi-me/animation/chibi-me-anim-09.webp",
+      "usedFor": "Chibi animation frame 9 of 11",
+      "width": 1377,
+      "height": 705,
+      "bytes": 87122,
+      "designAssetId": "be4a01baa09ab5afd6c1a332d44ad6fc"
+    },
+    {
+      "file": "public/assets/case-studies/chibi-me/animation/chibi-me-anim-10.webp",
+      "usedFor": "Chibi animation frame 10 of 11",
+      "width": 1377,
+      "height": 705,
+      "bytes": 93398,
+      "designAssetId": "a8955de58d2282e1ac53dd91ebc44798"
+    },
+    {
+      "file": "public/assets/case-studies/chibi-me/animation/chibi-me-anim-11.webp",
+      "usedFor": "Chibi animation frame 11 of 11",
+      "width": 1377,
+      "height": 705,
+      "bytes": 97286,
+      "designAssetId": "d003ec8fc98c3cf850ab84d3a58bbf75"
+    },
+    {
+      "file": "public/assets/characters/chibi-pose-cheer.webp",
+      "usedFor": "Chibi pose: cheer (web & ui gallery)",
+      "width": 300,
+      "height": 360,
+      "bytes": 25648,
+      "designAssetId": "2e418a75940bbf31e983dcc32bf1339c"
+    },
+    {
+      "file": "public/assets/characters/chibi-pose-jump.webp",
+      "usedFor": "Chibi pose: jump (branding gallery, field note page)",
+      "width": 259,
+      "height": 360,
+      "bytes": 23910,
+      "designAssetId": "47ac26a4ffcd5e1a738ed4f69804ae46"
+    },
+    {
+      "file": "public/assets/characters/chibi-pose-peace.webp",
+      "usedFor": "Chibi pose: peace (case studies gallery)",
+      "width": 271,
+      "height": 360,
+      "bytes": 23866,
+      "designAssetId": "40acb8b62125fd2491d73e2a6669e7fa"
+    },
+    {
+      "file": "public/assets/characters/lili-guide-ufo-180w.webp",
+      "usedFor": "Lili guide in UFO (project pages)",
+      "width": 180,
+      "height": 137,
+      "bytes": 7718,
+      "designAssetId": "1282feaa0694f0f541ef7612a45ae406"
+    },
+    {
+      "file": "public/assets/characters/lili-guide-ufo-340w.webp",
+      "usedFor": "Lili guide, 2x",
+      "width": 340,
+      "height": 259,
+      "bytes": 18298,
+      "designAssetId": "d8130a9d1fa4a6de69b7181ac28e73ce"
+    },
+    {
+      "file": "public/assets/01-about/about-chibi-beanbag-600w.webp",
+      "usedFor": "About scene: chibi on beanbag, laptop, cat, plant (smaller copy)",
+      "width": 600,
+      "height": 1224,
+      "bytes": 42250,
+      "designAssetId": "9136d40f92eaa4fc0ce0d8ba4cfe184a"
+    },
+    {
+      "file": "public/assets/01-about/about-chibi-head-450w.webp",
+      "usedFor": "About scene: chibi head layer (smaller copy)",
+      "width": 450,
+      "height": 702,
+      "bytes": 20554,
+      "designAssetId": "609d6a1f601f020e8dfe6637b6136097"
+    },
+    {
+      "file": "public/assets/01-about/about-note-me-160w.webp",
+      "usedFor": "Pinned note: me! (opens chibi case study) (smaller copy)",
+      "width": 160,
+      "height": 360,
+      "bytes": 11260,
+      "designAssetId": "00ee048b2223f60cec0d8a06fcc9afa4"
+    },
+    {
+      "file": "public/assets/01-about/about-note-lili-who-140w.webp",
+      "usedFor": "Pinned note: Lili who? (opens comic) (smaller copy)",
+      "width": 140,
+      "height": 360,
+      "bytes": 8912,
+      "designAssetId": "b9b167f7201e20600082284378ebb487"
+    },
+    {
+      "file": "public/assets/04-inside-my-head/head-face-photo-400w.webp",
+      "usedFor": "Inside my head: face photo (smaller copy)",
+      "width": 400,
+      "height": 828,
+      "bytes": 48826,
+      "designAssetId": "269356142f9d2602abd43eee3072d038"
+    },
+    {
+      "file": "public/assets/04-inside-my-head/head-skull-400w.webp",
+      "usedFor": "Inside my head: skull under the lens (smaller copy)",
+      "width": 400,
+      "height": 828,
+      "bytes": 47218,
+      "designAssetId": "d52dc57e8b44238c8894663f68cf16f1"
+    },
+    {
+      "file": "public/assets/00-intro-splash/ufo-lili-360w.webp",
+      "usedFor": "Lili in her UFO (smaller copy)",
+      "width": 360,
+      "height": 532,
+      "bytes": 18364,
+      "designAssetId": "b64bdbefbd639a7e7f5708043dd25c7f"
+    },
+    {
+      "file": "public/assets/00-intro-splash/ufo-flame-400w.webp",
+      "usedFor": "UFO exhaust flame (smaller copy)",
+      "width": 400,
+      "height": 455,
+      "bytes": 42896,
+      "designAssetId": "1acdf018099a394268fd2a226ac00376"
+    },
+    {
+      "file": "public/assets/02-works/works-tile-case-studies-400w.webp",
+      "usedFor": "Works tile: case studies (smaller copy)",
+      "width": 400,
+      "height": 408,
+      "bytes": 9506,
+      "designAssetId": "f4274a4d85efdd3cc90a4d36a3e6f2f7"
+    },
+    {
+      "file": "public/assets/02-works/works-tile-web-ui-400w.webp",
+      "usedFor": "Works tile: web & ui (smaller copy)",
+      "width": 400,
+      "height": 432,
+      "bytes": 10886,
+      "designAssetId": "caaac26a1d04e2e3abafdeee9e006272"
+    },
+    {
+      "file": "public/assets/02-works/works-tile-branding-400w.webp",
+      "usedFor": "Works tile: branding (smaller copy)",
+      "width": 400,
+      "height": 449,
+      "bytes": 10146,
+      "designAssetId": "d46b557d74dbdbc381c6980ecbbcb09d"
+    },
+    {
+      "file": "public/assets/02-works/works-tile-art-illustration-400w.webp",
+      "usedFor": "Works tile: art & illustration (smaller copy)",
+      "width": 400,
+      "height": 534,
+      "bytes": 12860,
+      "designAssetId": "c4fbeb6a88c8ad89e0a8643204872b7c"
+    }
+  ]
+}

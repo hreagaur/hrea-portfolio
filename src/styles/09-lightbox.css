@@ -1,0 +1,94 @@
+/* artwork viewer */
+@layer design {
+  @media (max-width: 680px) {
+    .hn-lb > div {
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+    }
+  }
+  .hn-lb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 72px;
+    padding: 0 32px;
+    box-sizing: border-box;
+    background: #510818;
+    color: #f6f5ef;
+  }
+  .hn-lb-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 60%;
+  }
+  .hn-lb-dots span {
+    width: 18px;
+    height: 3px;
+    background: rgba(246, 245, 239, 0.3);
+    transition: background 0.25s;
+  }
+  .hn-lb-dots span[data-on='1'] {
+    background: #f6f5ef;
+  }
+  .hn-lb-close .l1 {
+    transform: rotate(45deg) !important;
+  }
+  .hn-lb-close .l2 {
+    transform: rotate(-45deg) !important;
+    transform-origin: center !important;
+  }
+  @media (max-width: 680px) {
+    .hn-lb-head {
+      min-height: 68px;
+      padding: 0 20px;
+    }
+    .hn-lb-close {
+      min-height: 42px !important;
+      padding: 0 14px !important;
+    }
+  }
+  html:has(.hn-lb),
+  body:has(.hn-lb) {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
+  .hn-lb {
+    overflow: hidden !important;
+    overscroll-behavior: contain;
+    touch-action: none;
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+  .hn-lb * {
+    overflow: visible;
+  }
+  .hn-lb-head {
+    position: relative;
+  }
+  .hn-lb-logo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 36px;
+    height: 40px;
+    color: #f6f5ef;
+    pointer-events: none;
+  }
+  .hn-lb-logo svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  @media (max-width: 680px) {
+    .hn-lb-logo {
+      width: 31px;
+      height: 34px;
+    }
+    .hn-lb-dots {
+      visibility: hidden;
+    }
+  }
+}

@@ -1,0 +1,164 @@
+/* Gallery: styles that were written inline in the design. Edit freely. */
+.gallery-div-1 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 56px 32px 28px;
+  border-bottom: 1px solid rgba(33, 31, 28, 0.14);
+}
+
+.gallery-div-2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 28px;
+}
+
+.gallery-h1-1 {
+  margin: 0;
+  font-size: clamp(56px, 7vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  color: #510818;
+}
+
+.gallery-span-1 {
+  color: #c08a2e;
+}
+
+.gallery-div-3 {
+  position: relative;
+  display: none;
+}
+
+.gallery-button-1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 0;
+  border: 1px solid #510818;
+  background: transparent;
+  color: #510818;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.gallery-div-4 {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  min-width: 220px;
+  background: #f6f5ef;
+  border: 1px solid #510818;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.gallery-button-2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  border-top: 1px solid rgba(33, 31, 28, 0.14);
+  background: transparent;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 16px;
+  color: #510818;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gallery-div-5 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gallery-button-3 {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 2px solid #510818;
+}
+
+.gallery-p-1 {
+  margin: 0;
+  max-width: 360px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #4a463f;
+}
+
+.gallery-div-6 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.gallery-div-7 {
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.gallery-span-2 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 11px;
+  color: #f6f5ef;
+}
+
+.gallery-figcaption-1 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gallery-span-3 {
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #510818;
+}
+
+.gallery-span-4 {
+  font-size: 15px;
+  color: #4a463f;
+}
+
+.gallery-footer-1 {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 32px;
+  border-top: 1px solid rgba(33, 31, 28, 0.14);
+  font-family: 'Kalam', cursive;
+  font-size: 18px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #510818;
+}

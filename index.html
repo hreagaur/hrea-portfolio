@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hrea Gaur – UI/UX designer who speaks developer</title>
+    <meta name="description" content="Hrea Gaur (Rea), UI/UX designer and illustrator in Mangaluru." />
+    <!-- favicon: replace these files in public/ (same names) to change it -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#510818" />
+
+    <!-- connect early to the content servers -->
+    <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
+    <link rel="preconnect" href="https://%VITE_SANITY_PROJECT_ID%.apicdn.sanity.io" crossorigin />
+
+    <!-- Lili's intro starts as soon as these are in: fetch them first -->
+    <link rel="preload" as="image" href="/assets/00-intro-splash/planet-gloriosa-1000w.webp"
+      imagesrcset="/assets/00-intro-splash/planet-gloriosa-520w.webp 520w, /assets/00-intro-splash/planet-gloriosa-1000w.webp 1000w"
+      imagesizes="(max-width: 680px) 82vw, 34vw" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/00-intro-splash/earth-840w.webp"
+      imagesrcset="/assets/00-intro-splash/earth-420w.webp 420w, /assets/00-intro-splash/earth-840w.webp 840w"
+      imagesizes="(max-width: 680px) 50vw, 27vw" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/00-intro-splash/earth-moon-orbit-760w.webp"
+      imagesrcset="/assets/00-intro-splash/earth-moon-orbit-760w.webp 760w, /assets/00-intro-splash/earth-moon-orbit-1500w.webp 1500w"
+      imagesizes="(max-width: 680px) 72vw, 40vw" />
+    <link rel="preload" as="image" href="/assets/00-intro-splash/ufo-lili-700w.webp"
+      imagesrcset="/assets/00-intro-splash/ufo-lili-360w.webp 360w, /assets/00-intro-splash/ufo-lili-700w.webp 700w"
+      imagesizes="(max-width: 680px) 60vw, 23vw" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/00-intro-splash/ufo-flame-760w.webp"
+      imagesrcset="/assets/00-intro-splash/ufo-flame-400w.webp 400w, /assets/00-intro-splash/ufo-flame-760w.webp 760w"
+      imagesizes="(max-width: 680px) 50vw, 19vw" />
+    <!-- Lili's night sky colour while the page starts, so there is no white flash -->
+    <style>html,body{margin:0}body:has(#root:empty){background:#252321}</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

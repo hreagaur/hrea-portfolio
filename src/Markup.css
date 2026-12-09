@@ -1,0 +1,14 @@
+/* Markup: styles that were written inline in the design. Edit freely. */
+.page-div-1 {
+  background-color: #F6F5EF;
+  background-image: radial-gradient(rgba(33,31,28,0.18) 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
+  background-position: 0 0;
+  background-attachment: fixed;
+  color: #211F1C;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  overflow-x: clip;
+}

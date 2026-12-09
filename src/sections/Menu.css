@@ -1,0 +1,67 @@
+/* Menu: styles that were written inline in the design. Edit freely. */
+.menu-aside-1 {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  min-width: min(100%, 420px);
+  max-width: 820px;
+  container-type: inline-size;
+  box-sizing: border-box;
+  z-index: 50;
+  background: #510818;
+  color: #f6f5ef;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 5cqi, 48px) clamp(24px, 8cqi, 72px);
+  overflow-y: auto;
+}
+
+.menu-div-1 {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.menu-nav-1 {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3.6cqi, 32px);
+  margin: auto 0;
+  padding: clamp(24px, 6cqi, 48px) 0;
+}
+
+.menu-a-1 {
+  display: block;
+  padding: 4px 0;
+  text-decoration: none;
+  color: #f6f5ef;
+}
+
+.menu-span-1 {
+  font-size: clamp(34px, 10.5cqi, 92px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+}
+
+.menu-svg-1 {
+  position: absolute;
+  left: -14%;
+  top: -46%;
+  width: 128%;
+  height: 192%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* sideways phones and very short screens: smaller links so the whole menu fits without scrolling */
+@media (max-height: 500px) {
+  .menu-span-1 { font-size: clamp(24px, 9svh, 48px); }
+  .menu-nav-1 { gap: 6px; padding: 8px 0; }
+  .menu-aside-1 { padding-top: 16px; padding-bottom: 16px; }
+}

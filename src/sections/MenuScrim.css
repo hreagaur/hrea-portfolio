@@ -1,0 +1,12 @@
+/* MenuScrim: styles that were written inline in the design. Edit freely. */
+.menu-scrim-button-1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(20, 24, 20, 0.6);
+  border: 0;
+  z-index: 40;
+  cursor: pointer;
+}
