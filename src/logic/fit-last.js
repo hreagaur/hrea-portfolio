@@ -29,7 +29,7 @@ export default function setupFitLast() {
         ft = gl.querySelector('footer')
       const th = top ? top.getBoundingClientRect().height : 0,
         fh = ft ? ft.getBoundingClientRect().height : 0,
-        vh = window.innerHeight
+        vh = this.stableVh ? this.stableVh() : window.innerHeight
       gf.forEach((f, i) => {
         const h = vh - hh - (i === 0 ? th : 0) - (i === gf.length - 1 ? fh : 0)
         f.style.setProperty('height', Math.max(300, Math.round(h)) + 'px', 'important')

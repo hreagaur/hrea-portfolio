@@ -7,10 +7,7 @@
    Something taller than the screen scrolls normally until its edge, then the next step begins.
    Phones keep the browser's touch snapping. Runs once when the page mounts; `this` is the Site component. */
 export default function setupWheelStep() {
-  let locked = false,
-    lastWheel = 0,
-    lockedAt = 0,
-    cache = null
+  let cache = null
   const pad = () => (window.innerWidth <= 680 ? 68 : 72)
   const scroller = () => this.getScroller()[0] || document.scrollingElement
   const isDoc = (sc) => sc === document.scrollingElement || sc === document.documentElement || sc === document.body
@@ -70,62 +67,137 @@ export default function setupWheelStep() {
     return out
   }
 
-  const lock = () => {
-    locked = true
-    lockedAt = performance.now()
-    // stay locked while a trackpad swipe's momentum keeps sending wheel events, so one swipe = one step
-    const tick = () => {
-      const now = performance.now()
-      if (now - lastWheel > 160 && now - lockedAt > 700) locked = false
-      else setTimeout(tick, 60)
+  /* --- moving ---------------------------------------------------------------------------------------
+     One scroll gesture (a wheel burst or a trackpad swipe, momentum included) = one step.
+     A new push while the page is still gliding is remembered and runs as soon as the glide ends,
+     so a quick second scroll is never lost. */
+  let anim = null, // the glide in progress: { to, t0 }
+    queued = 0, // a step asked for during the glide (1 down, -1 up)
+    watch = 0
+  const g = { last: 0, used: false, usedAt: 0, acc: 0, dir: 0, prev: 0, low: 0, peak: 0 }
+  const gliding = () => {
+    if (!anim) return false
+    const y = scrollTop(scroller())
+    if (Math.abs(y - anim.to) <= 2 || performance.now() - anim.t0 > 1100) {
+      anim = null
+      return false
     }
-    setTimeout(tick, 60)
+    return true
+  }
+  const glideTo = (to) => {
+    scroller().scrollTo({ top: to, behavior: 'smooth' })
+    anim = { to, t0: performance.now() }
+    clearInterval(watch)
+    watch = setInterval(() => {
+      if (gliding()) return
+      clearInterval(watch)
+      if (queued && !off()) {
+        const d = queued
+        queued = 0
+        const to2 = target(d)
+        if (to2 != null) glideTo(to2)
+      }
+    }, 40)
   }
 
-  /* one step in direction dir (1 down, -1 up); dy = how far this wheel event wants to move (0 for keys).
-     Returns true when it handled the move (the browser's own scroll must be stopped). */
-  const step = (dir, dy) => {
-    const sc = scroller(),
-      y = scrollTop(sc),
+  /* where one step in direction dir (1 down, -1 up) goes, or null when there is nowhere to go */
+  const target = (dir) => {
+    const y = scrollTop(scroller()),
       list = stops()
-    if (!list.length) return false
-    // inside something taller than the screen: scroll normally, but stop exactly at its edge
+    if (!list.length) return null
     const tall = list.find((s) => s.end - s.y > 4 && y >= s.y - 4 && y <= s.end + 4)
     if (tall) {
       const left = dir > 0 ? tall.end - y : y - tall.y
-      if (left > 4) {
-        if (dy && dy < left) return false
-        const to = dy ? (dir > 0 ? tall.end : tall.y) : y + dir * Math.min(left, window.innerHeight * 0.8)
-        sc.scrollTo({ top: to, behavior: dy ? 'instant' : 'smooth' })
-        return true
-      }
+      if (left > 4) return y + dir * Math.min(left, window.innerHeight * 0.8)
     }
     const next = dir > 0 ? list.find((s) => s.y > y + 4) : [...list].reverse().find((s) => s.y < y - 4)
-    if (!next) return false
+    if (!next) return null
     // going up into something tall: land at its bottom edge, so it reads back the way it came
-    const to = dir < 0 && next.end > next.y ? Math.min(next.end, y - 1) : next.y
-    sc.scrollTo({ top: to, behavior: 'smooth' })
-    return true
+    return dir < 0 && next.end > next.y ? Math.min(next.end, y - 1) : next.y
+  }
+
+  /* inside something taller than the screen, a wheel event that does not reach its edge scrolls normally */
+  const scrollsInside = (dir, dy) => {
+    const y = scrollTop(scroller()),
+      list = stops()
+    const tall = list.find((s) => s.end - s.y > 4 && y >= s.y - 4 && y <= s.end + 4)
+    if (!tall) return false
+    const left = dir > 0 ? tall.end - y : y - tall.y
+    if (left <= 4) return false
+    if (dy < left) return true
+    // this event would cross the edge: stop exactly at it
+    scroller().scrollTo({ top: dir > 0 ? tall.end : tall.y, behavior: 'instant' })
+    return 'edge'
   }
 
   this.onWheelStep = (e) => {
     if (off() || e.ctrlKey) return
     if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return
     if (e.target.closest && e.target.closest('.hn-track, [data-scroll-inside], #side-menu, .hn-lb')) return
-    lastWheel = performance.now()
-    if (locked) return e.preventDefault()
+    const now = performance.now(),
+      gap = now - g.last
+    g.last = now
     const H = window.innerHeight
     const dy = Math.abs(e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * H : e.deltaY)
     const dir = e.deltaY > 0 ? 1 : -1
-    if (dy < 4) {
-      // the tiny tail of a trackpad swipe must not start another step (or nudge the page)
+    if (!stops().length) return
+    // a pause or a change of direction = a new gesture. A short pause followed by the same faint movement is
+    // still the old swipe's fading tail (a busy page can deliver those late), not a new swipe
+    const tail = g.used && dy <= 4 && dy <= g.low + 1
+    const fresh = dir !== g.dir || gap > 1000 || (gap > 220 && !tail)
+    // a new push inside a stream of events: a Mac trackpad keeps sending fading "momentum" events for a
+    // second or two after a swipe, so a new swipe shows up as the movement growing again, well above
+    // the weakest fading event seen since the last step
+    // (it only counts once the earlier swipe has clearly faded, so one strong swipe's own speed-up is not a new push)
+    const push =
+      !fresh && g.used && dy >= 4 && g.low <= g.peak * 0.5 && dy >= g.low * 2 + 2 && now - g.usedAt > 200
+    if (fresh) {
+      g.used = false
+      g.acc = 0
+      g.dir = dir
+    }
+    // strongest movement since the last step, and the weakest after it
+    if (fresh || push || dy > g.peak) {
+      g.peak = dy
+      g.low = dy
+    } else g.low = Math.min(g.low, dy)
+    if (gliding()) {
       e.preventDefault()
+      if ((fresh && dir === g.dir) || push) {
+        queued = dir
+        g.usedAt = now
+      }
+      g.prev = dy
       return
     }
-    if (step(dir, dy)) {
+    if (g.used && !push) {
+      // the rest of a gesture that already moved the page (trackpad momentum, extra wheel clicks)
       e.preventDefault()
-      lock()
+      g.prev = dy
+      return
     }
+    if (push) {
+      g.used = false
+      g.acc = 0
+    }
+    g.prev = dy
+    const inside = scrollsInside(dir, dy)
+    if (inside === true) return
+    if (inside === 'edge') {
+      e.preventDefault()
+      g.used = true
+      g.usedAt = now
+      return
+    }
+    // collect a little movement first, so a slow, gentle swipe still counts as one step
+    g.acc += dy
+    e.preventDefault()
+    if (g.acc < 8) return
+    const to = target(dir)
+    if (to == null) return
+    g.used = true
+    g.usedAt = now
+    glideTo(to)
   }
   window.addEventListener('wheel', this.onWheelStep, { passive: false })
 
@@ -137,14 +209,15 @@ export default function setupWheelStep() {
     const up = e.key === 'PageUp' || e.key === 'ArrowUp' || (e.key === ' ' && e.shiftKey)
     if (!down && !up) return
     if (e.key === ' ' && t && /^(BUTTON|A|SUMMARY)$/.test(t.tagName)) return
-    if (locked) return e.preventDefault()
-    if (step(down ? 1 : -1, 0)) {
-      e.preventDefault()
-      locked = true
-      lockedAt = performance.now()
-      lastWheel = 0
-      setTimeout(() => (locked = false), 450)
+    if (!stops().length) return
+    e.preventDefault()
+    const dir = down ? 1 : -1
+    if (gliding()) {
+      queued = dir
+      return
     }
+    const to = target(dir)
+    if (to != null) glideTo(to)
   }
   window.addEventListener('keydown', this.onKeyStep)
 }

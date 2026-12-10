@@ -25,8 +25,7 @@ export default function setupHeroLayout() {
   }
   this.heroT = setTimeout(this.layoutHero, 60)
   window.addEventListener('resize', this.layoutHero)
-
-  window.addEventListener('resize', this.setupSnap)
+  // (snap settings are refreshed on resize by logic/navigation.js, once the resizing stops)
   this.onKey = (e) => {
     if (e.key === 'Escape' && this.state.open && this.state.lb === null) {
       this.setState({ open: false })

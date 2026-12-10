@@ -98,7 +98,7 @@
     #project > div:first-of-type {
     }
     #project .hn-gallery-grid > div {
-      height: calc(100dvh - 68px);
+      height: calc(var(--hn-vh, 100lvh) - 68px);
       box-sizing: border-box;
       scroll-snap-align: start;
       padding: 20px !important;
@@ -143,10 +143,10 @@
   }
   @media (max-width: 680px) {
     #project .hn-cs {
-      height: calc(100dvh - 68px);
+      height: calc(var(--hn-vh, 100lvh) - 68px);
     }
     #project .hn-cs.hn-cs-last {
-      height: calc(100dvh - 68px - 160px);
+      height: calc(var(--hn-vh, 100lvh) - 68px - 160px);
     }
     #project .hn-cs > div {
       padding-left: 20px !important;
@@ -593,7 +593,7 @@
   @media (max-width: 680px) {
     #project .hn-cs,
     #project .hn-cs.hn-cs-last {
-      min-height: calc(100dvh - 68px);
+      min-height: calc(var(--hn-vh, 100lvh) - 68px);
     }
     #project .hn-cs {
       grid-template-rows: auto minmax(46svh, 1fr) !important;

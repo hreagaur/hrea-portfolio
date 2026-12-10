@@ -32,7 +32,7 @@
       scroll-padding-top: 68px;
     }
     .hn-snap {
-      min-height: calc(100dvh - 68px);
+      min-height: calc(var(--hn-vh, 100lvh) - 68px);
     }
   }
   .hn-gutter {
@@ -759,7 +759,7 @@
   }
   @media (max-width: 680px) {
     #hero {
-      height: calc(100dvh - 68px) !important;
+      height: calc(var(--hn-vh, 100lvh) - 68px) !important;
     }
     #hn-sprite {
       width: 94% !important;
@@ -776,7 +776,7 @@
   }
   @media (max-width: 680px) {
     .hn-about {
-      min-height: calc(100dvh - 68px) !important;
+      min-height: calc(var(--hn-vh, 100lvh) - 68px) !important;
     }
     .hn-about > div:first-child,
     .hn-about-body > div {

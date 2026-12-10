@@ -8,7 +8,7 @@
   }
   @media (max-width: 680px) {
     #fnote {
-      min-height: calc(100dvh - 68px);
+      min-height: calc(var(--hn-vh, 100lvh) - 68px);
     }
   }
   #fnote footer {
@@ -49,7 +49,7 @@
     #fnote .hn-nsplit,
     #fnote .hn-nwide,
     #fnote .hn-npair {
-      min-height: calc(100dvh - 68px);
+      min-height: calc(var(--hn-vh, 100lvh) - 68px);
     }
   }
   .hn-journal {
@@ -174,7 +174,7 @@
   }
   @media (max-width: 680px) {
     .hn-jsec {
-      min-height: calc(100dvh - 68px);
+      min-height: calc(var(--hn-vh, 100lvh) - 68px);
       padding: 24px 20px;
     }
     .hn-jsec .hn-jrow {

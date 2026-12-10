@@ -56,7 +56,7 @@
   @media (max-width: 680px) {
     #notes {
       height: auto;
-      min-height: calc(100dvh - 68px) !important;
+      min-height: calc(var(--hn-vh, 100lvh) - 68px) !important;
     }
     #notes .hn-note-one {
       display: flex !important;

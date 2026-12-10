@@ -36,15 +36,15 @@
   }
   @media (max-width: 680px) {
     .hn-about2-body > div:first-child {
-      min-height: calc(100dvh - 68px - var(--hn-hh, 240px));
+      min-height: calc(var(--hn-svh, 100svh) - 68px - var(--hn-hh, 240px));
     }
     .hn-about2-art {
-      min-height: calc(100dvh - 68px - var(--hn-mqh, 80px));
+      min-height: calc(var(--hn-vh, 100lvh) - 68px - var(--hn-mqh, 80px));
     }
   }
   @media (max-width: 680px) {
     .hn-about2 {
-      min-height: calc(100dvh - 68px);
+      min-height: calc(var(--hn-svh, 100svh) - 68px);
     }
     .hn-about2-body > div {
       padding-left: 20px !important;
@@ -199,7 +199,7 @@
       padding: 0 20px;
     }
     .hn-about2-body > div:first-child {
-      min-height: calc(100dvh - 68px - var(--hn-hh, 240px) - 52px) !important;
+      min-height: calc(var(--hn-svh, 100svh) - 68px - var(--hn-hh, 240px) - 52px) !important;
     }
   }
   .hsc-base2,

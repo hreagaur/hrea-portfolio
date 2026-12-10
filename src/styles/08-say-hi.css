@@ -45,7 +45,7 @@
   }
   @media (max-width: 680px) {
     #contact {
-      min-height: calc(100dvh - 68px) !important;
+      min-height: calc(var(--hn-vh, 100lvh) - 68px) !important;
     }
     .hn-contact-main {
       gap: 20px !important;

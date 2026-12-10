@@ -15,6 +15,46 @@ export default function setupNavigation() {
     }
     return [sc || document.scrollingElement || document.documentElement, document.documentElement]
   }
+  /* the screen height to plan with. On phones the address bar sliding in and out changes window.innerHeight
+     while scrolling; using the tallest height seen at this width keeps everything still instead of re-sizing
+     (and re-snapping) mid-scroll, which made sections jump up and down */
+  this.stableVh = () => {
+    const w = window.innerWidth,
+      h = window.innerHeight
+    if (this._svW !== w || w > 680) {
+      this._svW = w
+      this._svH = h
+      this._svMin = h
+      if (w <= 680) {
+        // ask the browser for its own address-bar-hidden / -showing heights, so the size is right from the start
+        const probe = (u) => {
+          const d = document.createElement('div')
+          d.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;top:0;left:0;width:1px;height:' + u
+          document.body.appendChild(d)
+          const v = d.getBoundingClientRect().height
+          d.remove()
+          return v
+        }
+        if (window.CSS && CSS.supports('height', '100lvh')) {
+          this._svH = Math.max(h, Math.round(probe('100lvh')))
+          this._svMin = Math.min(h, Math.round(probe('100svh')) || h)
+        }
+      }
+    } else {
+      this._svH = Math.max(this._svH || 0, h)
+      this._svMin = Math.min(this._svMin || h, h)
+    }
+    /* phone section heights in the CSS use these (--hn-vh: tallest screen = address bar hidden,
+       --hn-svh: shortest = address bar showing, for the first screen); they only change with the width */
+    const root = document.documentElement.style,
+      big = this._svH + 'px',
+      small = this._svMin + 'px'
+    if (root.getPropertyValue('--hn-vh') !== big) root.setProperty('--hn-vh', big)
+    if (root.getPropertyValue('--hn-svh') !== small) root.setProperty('--hn-svh', small)
+    return this._svH
+  }
+  this.stableVh()
+  window.addEventListener('resize', () => this.stableVh())
   this.setupSnap = () => {
     if (this.pendingNav) return
     const small = window.innerWidth <= 680
@@ -24,8 +64,11 @@ export default function setupNavigation() {
       // fight each other on Mac trackpads (the page jumps or keeps scrolling on its own)
       // touch screens (phones, iPads) keep it; mouse/trackpad screens hand over to wheel-step
       const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches
-      el.style.scrollSnapType = small || !fine ? (window.innerHeight < 600 ? 'y proximity' : 'y mandatory') : 'none'
-      el.style.scrollPaddingTop = (small ? 68 : 72) + 'px'
+      const want = small || !fine ? (this.stableVh() < 600 ? 'y proximity' : 'y mandatory') : 'none'
+      // only touch it when it really changes: re-setting it makes the browser re-snap (a visible jump)
+      if (el.style.scrollSnapType !== want) el.style.scrollSnapType = want
+      const pad = (small ? 68 : 72) + 'px'
+      if (el.style.scrollPaddingTop !== pad) el.style.scrollPaddingTop = pad
     })
   }
   window.addEventListener('resize', () => { clearTimeout(this.snapRz); this.snapRz = setTimeout(this.setupSnap, 200) })
