@@ -362,6 +362,7 @@ export default function setupLiliGuide() {
     /* in "inside my head" she slips in behind the hair (no fading); she stays out of sight only while the head is open */
     const op = L.into && this.state.pop ? '0' : '1'
     if (G.style.opacity !== op) G.style.opacity = op
+    G.dataset.into = L.into ? '1' : '0'
     const lean = Math.max(-10, Math.min(10, this.gP.vx * 7)) + (sec === 'took' ? 0 : 5)
     const img = G.querySelector('.hn-guide-me img')
     if (img)

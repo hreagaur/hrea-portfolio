@@ -667,7 +667,13 @@ export default function renderVals() {
       this.setState({ open: !open })
     },
     popOn,
-    popToggle: () => this.setState({ pop: !popOn }),
+    popToggle: () => {
+      /* opening the head: hide the flying Lili in the same instant (she is "inside" now), so she never
+         flashes in front of the face while the head opens */
+      const G = document.getElementById('hn-guide')
+      if (!popOn && G && G.style.opacity !== '0' && G.dataset.into === '1') G.style.opacity = '0'
+      this.setState({ pop: !popOn })
+    },
     faceCls: popOn ? 'is-popped' : '',
     noop: () => {},
     worksPrev: () => {

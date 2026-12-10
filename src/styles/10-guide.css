@@ -7,7 +7,6 @@
     top: 0;
     pointer-events: none;
     will-change: transform;
-    transition: opacity 0.2s ease-out; /* quick fade when she slips into your bun */
   }
   .hn-guide-me {
     position: relative;
