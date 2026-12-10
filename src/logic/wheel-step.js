@@ -74,7 +74,7 @@ export default function setupWheelStep() {
   let anim = null, // the glide in progress: { to, t0 }
     queued = 0, // a step asked for during the glide (1 down, -1 up)
     watch = 0
-  const g = { last: 0, used: false, usedAt: 0, acc: 0, dir: 0, prev: 0, low: 0, peak: 0 }
+  const g = { last: 0, used: false, usedAt: 0, acc: 0, dir: 0, prev: 0, prev2: 0, low: 0, peak: 0, fade: 0, faded: false }
   const gliding = () => {
     if (!anim) return false
     const y = scrollTop(scroller())
@@ -144,13 +144,26 @@ export default function setupWheelStep() {
     // a pause or a change of direction = a new gesture. A short pause followed by the same faint movement is
     // still the old swipe's fading tail (a busy page can deliver those late), not a new swipe
     const tail = g.used && dy <= 4 && dy <= g.low + 1
-    const fresh = dir !== g.dir || gap > 1000 || (gap > 220 && !tail)
+    const fresh = dir !== g.dir || gap > 400 || (gap > 220 && !tail)
     // a new push inside a stream of events: a Mac trackpad keeps sending fading "momentum" events for a
     // second or two after a swipe, so a new swipe shows up as the movement growing again, well above
     // the weakest fading event seen since the last step
     // (it only counts once the earlier swipe has clearly faded, so one strong swipe's own speed-up is not a new push)
+    // macOS also starts its own momentum glide when the fingers lift, often STRONGER than the fingers' last
+    // movement; that surge comes within a few hundred ms of the swipe, so nothing counts as a new push until
+    // 350 ms after the step, and only after the movement has been fading for a while
     const push =
-      !fresh && g.used && dy >= 4 && g.low <= g.peak * 0.5 && dy >= g.low * 2 + 2 && now - g.usedAt > 200
+      !fresh &&
+      g.used &&
+      now - g.usedAt > 350 &&
+      g.faded &&
+      g.low <= g.peak * 0.5 &&
+      dy >= Math.max(6, g.low * 3) &&
+      // and it must be growing right now (a glide only ever shrinks)
+      dy >= g.prev * 1.3 &&
+      dy >= g.prev + 2 &&
+      // for at least two events in a row: fingers build up speed, while the momentum surge is one sudden jump
+      g.prev > g.prev2
     if (fresh) {
       g.used = false
       g.acc = 0
@@ -160,19 +173,28 @@ export default function setupWheelStep() {
     if (fresh || push || dy > g.peak) {
       g.peak = dy
       g.low = dy
-    } else g.low = Math.min(g.low, dy)
+      g.fade = 0
+      g.faded = false
+    } else {
+      g.low = Math.min(g.low, dy)
+      // how many events in a row the movement has not grown; 4 in a row = the earlier swipe is fading out
+      g.fade = dy <= g.prev ? g.fade + 1 : 0
+      if (g.fade >= 4) g.faded = true
+    }
     if (gliding()) {
       e.preventDefault()
       if ((fresh && dir === g.dir) || push) {
         queued = dir
         g.usedAt = now
       }
+      g.prev2 = g.prev
       g.prev = dy
       return
     }
     if (g.used && !push) {
       // the rest of a gesture that already moved the page (trackpad momentum, extra wheel clicks)
       e.preventDefault()
+      g.prev2 = g.prev
       g.prev = dy
       return
     }
@@ -180,6 +202,7 @@ export default function setupWheelStep() {
       g.used = false
       g.acc = 0
     }
+    g.prev2 = g.prev
     g.prev = dy
     const inside = scrollsInside(dir, dy)
     if (inside === true) return
