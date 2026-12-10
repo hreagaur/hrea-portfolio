@@ -84,9 +84,14 @@ export default function setupNavigation() {
   this.navTo = (patch, id) => {
     this.navSeq = (this.navSeq || 0) + 1
     const seq = this.navSeq
+    clearTimeout(this.navT0)
     clearTimeout(this.navT1)
     clearTimeout(this.navT2)
     cancelAnimationFrame(this.navR)
+    /* the old page fades out briefly before the new one fades in, instead of cutting to blank.
+       Not needed when the menu is open (it covers the page) or when the visitor asked for less motion. */
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const fadeOut = this.state.open || calm ? 0 : 160
     const small = window.innerWidth <= 680
     this.getScroller().forEach((el) => {
       el.style.scrollSnapType = 'none'
@@ -96,7 +101,7 @@ export default function setupNavigation() {
       (document.querySelector('#top, #gallery, #project, #fnote') || {}).parentElement || null
     const wrap = wrapOf()
     if (wrap) {
-      wrap.style.transition = 'none'
+      wrap.style.transition = fadeOut ? 'opacity ' + fadeOut + 'ms ease-in' : 'none'
       wrap.style.opacity = '0'
     }
     this.pendingNav = true
@@ -123,7 +128,7 @@ export default function setupNavigation() {
       if (seq !== this.navSeq) return
       ;[wrapOf(), wrap].forEach((x) => {
         if (x) {
-          x.style.transition = 'opacity .18s ease-out'
+          x.style.transition = calm ? 'none' : 'opacity .32s cubic-bezier(.2,.7,.2,1)'
           x.style.opacity = '1'
         }
       })
@@ -150,8 +155,13 @@ export default function setupNavigation() {
       }
       this.navR = requestAnimationFrame(tick)
     }
-    this.setState(Object.assign({}, patch, { navN: seq }))
-    this.navR = requestAnimationFrame(tick)
+    const start = () => {
+      if (seq !== this.navSeq) return
+      this.setState(Object.assign({}, patch, { navN: seq }))
+      this.navR = requestAnimationFrame(tick)
+    }
+    if (fadeOut) this.navT0 = setTimeout(start, fadeOut)
+    else start()
   }
   this.snapT = setTimeout(this.setupSnap, 300)
   this.updStep = () => {

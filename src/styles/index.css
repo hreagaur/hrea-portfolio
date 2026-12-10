@@ -14,3 +14,12 @@
 @import './11-project.css';
 @import './12-field-note-page.css';
 @import './13-gallery.css';
+
+/* phones: no blue box flashing over whatever you tap, and no focus outline after a tap or click
+   (keyboard users still get their outline, via :focus-visible) */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
