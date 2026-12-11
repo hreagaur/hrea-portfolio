@@ -39,7 +39,8 @@
       min-height: calc(var(--hn-svh, 100svh) - 68px - var(--hn-hh, 240px));
     }
     .hn-about2-art {
-      min-height: calc(var(--hn-vh, 100lvh) - 68px - var(--hn-mqh, 80px));
+      /* sized for the screen WITH the address bar showing, so the tools strip under it is always in view */
+      min-height: calc(var(--hn-svh, 100svh) - 68px - var(--hn-mqh, 80px));
     }
   }
   @media (max-width: 680px) {

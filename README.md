@@ -95,7 +95,7 @@ public/
   assets/                   drawings that are part of the design (named by section)
     00-intro-splash/  01-about/  02-works/  04-inside-my-head/  05-say-hi/
     characters/  case-studies/chibi-me/animation/
-    tools/                  the 15 built-in tool logos (tool-figma.svg …)
+    tools/                  the 14 built-in tool logos (tool-figma.svg …)
     manifest.json           every image + where it's used
 src/
   main.jsx                  starts the site, swaps in Sanity content in the background

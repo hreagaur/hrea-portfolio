@@ -109,8 +109,8 @@ export default function setupLiliGuide() {
       /* laptops: she lands on the floor line beside your scene; phones: on the walkway above the tools strip */
       const fl = art.querySelector('.hsc-floor2'),
         flOn = vw > 900 && fl && getComputedStyle(fl).display !== 'none',
-        /* phones: never lower than the visible bottom of the screen (Chrome's address bar can hide the strip) */
-        groundY = flOn ? R(fl).top + 1 : Math.min(mr.top - 6, window.innerHeight - 14)
+        /* phones: never lower than the visible bottom of the screen with Chrome's address bar showing */
+        groundY = flOn ? R(fl).top + 1 : Math.min(mr.top - 6, (this._svMin || window.innerHeight) - 14)
       for (const k of [1, 0.85, 0.7, 0.55]) {
         const w = Math.round(aw * k)
         me.style.width = w + 'px'
@@ -356,7 +356,13 @@ export default function setupLiliGuide() {
     if (!this.gP || this.gSnap) {
       this.gP = { x: ax, y: ay, vx: 0 }
       this.gSnap = false
+    } else if (this.gA && this.gA.el === L.anchor) {
+      /* the page scrolled under her: move with it at once (no glide), so she stays stuck to her spot
+         instead of trailing behind and catching up */
+      this.gP.x += ar.left - this.gA.x
+      this.gP.y += ar.top - this.gA.y
     }
+    this.gA = { el: L.anchor, x: ar.left, y: ar.top }
     /* heading into the bun she flies a bit quicker, so she doesn't hang around next to the head */
     const k = 1 - Math.exp(-dt / (L.into ? 120 : 220)),
       nx = this.gP.x + (ax - this.gP.x) * k,

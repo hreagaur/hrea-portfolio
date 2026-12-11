@@ -84,12 +84,17 @@ export default function renderVals() {
       const hB = Math.max(34, Math.floor(Math.min(72, slot * 0.8, below - 6)))
       const topY = beside ? 86 : titleB + 12 + hT / 2,
         botY = Math.min(H - 10 - hB / 2, (fBot + H) / 2)
-      list
-        .slice(0, nTop)
-        .forEach((i, k) =>
-          set(i, beside ? 170 + sideSlot * (k + 0.5) : 20 + slot * (k + 0.5), topY, W, H, hT, 'c', k),
-        )
-      list.slice(4, 8).forEach((i, k) => set(i, 20 + slot * (k + 0.5), botY, W, H, hB, 'c', k + 4))
+      /* balanced rows, centred: up to a full row all go on top; more are split as evenly as possible
+         (e.g. 5 = 3 on top + 2 below, 7 = 4 + 3) */
+      const n = list.length,
+        nT = n <= nTop ? n : Math.min(nTop, Math.ceil(n / 2)),
+        top = list.slice(0, nT),
+        bot = list.slice(nT, nT + 4)
+      const rowX = (k, m, left, width, step) => left + width / 2 + (k - (m - 1) / 2) * step
+      top.forEach((i, k) =>
+        set(i, beside ? rowX(k, top.length, 170, W - 190, sideSlot) : rowX(k, top.length, 20, W - 40, slot), topY, W, H, hT, 'c', k),
+      )
+      bot.forEach((i, k) => set(i, rowX(k, bot.length, 20, W - 40, slot), botY, W, H, hB, 'c', k + nT))
       return out
     }
     const W = vw,
@@ -117,7 +122,7 @@ export default function renderVals() {
         rightCap = Math.max(0, Math.floor((H - 32) / bh))
       const xR0 = (fR + W - gut - pad) / 2,
         topRoom = fTop - 24 >= bh,
-        topCap = topRoom ? Math.max(0, Math.floor((xR0 - size * 0.75 - titleR) / (size * 1.25))) : 0
+        topCap = topRoom ? Math.max(0, Math.floor((xR0 - size * 1.3 - titleR) / (size * 1.25))) : 0
       if (n <= leftCap + rightCap) {
         const r = Math.ceil(n / 2),
           l = n - r
@@ -155,7 +160,9 @@ export default function renderVals() {
     col(lay.l, xL, titleB + 12, H - 16, 'l') /* left column, under the title */
     if (lay.t) {
       const x0 = titleR,
-        x1 = xR - size * 0.75
+        /* keep clear of the right column: its doodles can sit up to `slack` left of centre */
+        slackR = Math.max(0, (Math.min(fL - (gut + pad), W - gut - pad - fR) - size * 1.05) / 2),
+        x1 = xR - slackR * 0.6 - size * 1.15
       /* the row above your head stays between the title and the right column */ for (
         let j = 0;
         j < lay.t;

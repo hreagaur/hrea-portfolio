@@ -15,10 +15,6 @@ export const TOOLS = [
     "logo": "/assets/tools/tool-photoshop.svg"
   },
   {
-    "name": "Affinity",
-    "logo": "/assets/tools/tool-affinity.svg"
-  },
-  {
     "name": "Canva",
     "logo": "/assets/tools/tool-canva.svg"
   },
