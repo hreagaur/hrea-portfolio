@@ -8,10 +8,14 @@ export default function setupLiliGuide() {
   this.guideShow = () => {
     clearTimeout(this.gHide)
     if (!this.state.gsay) this.setState({ gsay: true })
-    const keep = window.innerWidth > 680 && this.state.gsec === 'land2'
+    /* her 2nd line stays up while you are looking at it (header on laptops, beside your drawing on phones) */
+    const keep =
+      (window.innerWidth > 680 && this.state.gsec === 'land2') || (window.innerWidth <= 680 && this.state.gsec === 'took')
     if (!keep)
       this.gHide = setTimeout(() => {
-        if (!(window.innerWidth > 680 && this.state.gsec === 'land2')) this.setState({ gsay: false })
+        const k2 =
+          (window.innerWidth > 680 && this.state.gsec === 'land2') || (window.innerWidth <= 680 && this.state.gsec === 'took')
+        if (!k2) this.setState({ gsay: false })
       }, 7000)
   }
   this.guideSection = () => {
@@ -105,7 +109,8 @@ export default function setupLiliGuide() {
       /* laptops: she lands on the floor line beside your scene; phones: on the walkway above the tools strip */
       const fl = art.querySelector('.hsc-floor2'),
         flOn = vw > 900 && fl && getComputedStyle(fl).display !== 'none',
-        groundY = flOn ? R(fl).top + 1 : mr.top - 6
+        /* phones: never lower than the visible bottom of the screen (Chrome's address bar can hide the strip) */
+        groundY = flOn ? R(fl).top + 1 : Math.min(mr.top - 6, window.innerHeight - 14)
       for (const k of [1, 0.85, 0.7, 0.55]) {
         const w = Math.round(aw * k)
         me.style.width = w + 'px'
